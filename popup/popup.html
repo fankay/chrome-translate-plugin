@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>AI 翻译助手</title>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AI 翻译助手</h1>
+      <button id="openOptions" class="icon-btn" title="设置">⚙️</button>
+    </header>
+
+    <div class="lang-bar">
+      <select id="sourceLang">
+        <option value="auto">自动检测</option>
+        <option value="Chinese">中文</option>
+        <option value="English">English</option>
+        <option value="Japanese">日本語</option>
+        <option value="Korean">한국어</option>
+        <option value="French">Français</option>
+        <option value="German">Deutsch</option>
+        <option value="Spanish">Español</option>
+        <option value="Russian">Русский</option>
+        <option value="Portuguese">Português</option>
+        <option value="Arabic">العربية</option>
+      </select>
+      <button id="swapLangs" class="swap-btn" title="交换语言">⇄</button>
+      <select id="targetLang">
+        <option value="Chinese">中文</option>
+        <option value="English" selected>English</option>
+        <option value="Japanese">日本語</option>
+        <option value="Korean">한국어</option>
+        <option value="French">Français</option>
+        <option value="German">Deutsch</option>
+        <option value="Spanish">Español</option>
+        <option value="Russian">Русский</option>
+        <option value="Portuguese">Português</option>
+        <option value="Arabic">العربية</option>
+      </select>
+    </div>
+
+    <div class="text-area-group">
+      <textarea id="sourceText" placeholder="请输入要翻译的文本..." rows="5"></textarea>
+      <div class="source-footer">
+        <span id="charCount">0</span>
+        <button id="clearBtn" class="text-btn" title="清空">✕</button>
+      </div>
+    </div>
+
+    <button id="translateBtn" class="translate-btn">翻译</button>
+
+    <div class="text-area-group result-group">
+      <div id="resultText" class="result-text" placeholder="翻译结果将显示在此处..."></div>
+      <div class="result-footer">
+        <button id="copyBtn" class="text-btn" title="复制">📋 复制</button>
+      </div>
+    </div>
+
+    <div id="errorMsg" class="error-msg" hidden></div>
+
+    <footer class="page-footer">
+      <a href="https://kaishengit.com" target="_blank" class="footer-link">kaishengit.com</a>
+      <span class="footer-text">Powered by 凯盛软件</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
