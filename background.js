@@ -1,7 +1,19 @@
+const REQUEST_TIMEOUT_MS = 30_000;
+let currentAbortController = null;
+let cancelledByUser = false;
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'translate') {
     handleTranslate(request, sender.tab?.id ?? null);
     return true;
+  }
+  if (request.action === 'cancelTranslation') {
+    if (currentAbortController) {
+      cancelledByUser = true;
+      currentAbortController.abort();
+      currentAbortController = null;
+    }
+    return false;
   }
 });
 
@@ -24,6 +36,10 @@ async function handleTranslate(request, tabId) {
 
   const systemPrompt = buildSystemPrompt(sourceLang, targetLang);
 
+  cancelledByUser = false;
+  currentAbortController = new AbortController();
+  const timeoutId = setTimeout(() => currentAbortController.abort(), REQUEST_TIMEOUT_MS);
+
   try {
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -39,6 +55,7 @@ async function handleTranslate(request, tabId) {
         ],
         stream: true,
       }),
+      signal: currentAbortController.signal,
     });
 
     if (!response.ok) {
@@ -81,7 +98,16 @@ async function handleTranslate(request, tabId) {
 
     notifyPopup({ done: true });
   } catch (err) {
-    notifyPopup({ error: `请求失败: ${err.message}` });
+    if (err.name === 'AbortError') {
+      if (!cancelledByUser) {
+        notifyPopup({ error: '请求超时，服务器响应时间过长，请检查网络或 API 服务状态' });
+      }
+    } else {
+      notifyPopup({ error: `请求失败: ${err.message}` });
+    }
+  } finally {
+    clearTimeout(timeoutId);
+    currentAbortController = null;
   }
 }
 

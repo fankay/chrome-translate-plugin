@@ -103,6 +103,9 @@ function startTranslation() {
     text,
     sourceLang: sourceLang.value,
     targetLang: targetLang.value,
+  }).catch(() => {
+    showError('无法连接到后台服务，请重试');
+    setLoading(false);
   });
 }
 
